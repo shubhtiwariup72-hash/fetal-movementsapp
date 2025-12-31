@@ -1,97 +1,162 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Daily Fetal Movement Tracker
 
-# Getting Started
+## React Native Developer Intern – Assignment
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+This project is a solution for the React Native Developer Intern assignment. It is a Daily Fetal Movement Tracker app built with React Native, following the provided Figma design and requirements. The app works fully offline, with no backend.
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Table of Contents
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- [Project Overview](#project-overview)
+- [Screens](#screens)
+- [How to Run](#how-to-run)
+- [Libraries Used](#libraries-used)
+- [Data Structure](#data-structure)
+- [Assumptions](#assumptions)
+- [Submission](#submission)
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
+## Project Overview
+
+This app allows users to track daily fetal movements. It features:
+
+- Home Screen: Displays a list of all previously saved fetal movement tracking sessions (date, time taken for 10 kicks in minutes).
+- Counter Screen: Lets users start a timer, save a session, or go back without saving.
+- Information Sheet: Tapping the "i" icon opens a modal with instructions (content matches Figma).
+  All data is stored locally and persists across app restarts.
+
+## Screens
+
+### 1. Home Screen
+
+- Shows a list of past records (date, time taken for 10 kicks).
+- Records are loaded from local storage and persist after app restarts.
+- Article/bookmark section is static.
+
+### 2. Counter Screen
+
+- Timer starts at 00:00.
+- User can save the session or go back without saving.
+- Saved sessions appear on the Home Screen.
+
+### 3. Information Button
+
+- Tapping the "i" icon opens a bottom sheet/modal.
+- Modal contains bullet points explaining how to track fetal movements (matches Figma text).
+
+## How to Run
+
+### Prerequisites
+
+- Node.js (LTS recommended)
+- npm or yarn
+- React Native CLI
+- Android Studio (for Android)
+- Xcode (for iOS)
+
+### Installation & Running
+
+1. **Clone the repository:**
+   ```sh
+   git clone <repo-url>
+   cd ONIAssignment
+   ```
+2. **Install dependencies:**
+   ```sh
+   npm install
+   # or
+   yarn install
+   ```
+3. **Start Metro bundler:**
+   ```sh
+   npm start
+   # or
+   yarn start
+   ```
+4. **Run the app:**
+   - **Android:**
+     ```sh
+     npm run android
+     # or
+     yarn android
+     ```
+   - **iOS:**
+     ```sh
+     npm run ios
+     # or
+     yarn ios
+     ```
+
+## Libraries Used
+
+### Main Dependencies
+
+- **react**: JavaScript library for building user interfaces
+- **react-native**: Framework for building native apps using React
+- **@react-navigation/native**: Routing and navigation for React Native apps
+- **@react-navigation/native-stack**: Native stack navigator for React Navigation
+- **@react-native-async-storage/async-storage**: Persistent local storage
+- **react-native-linear-gradient**: Linear gradient backgrounds
+- **react-native-root-toast**: Toast notifications
+- **react-native-safe-area-context**: Safe area handling
+- **react-native-screens**: Native navigation primitives
+- **react-native-toast-message**: Customizable toast messages
+
+### Dev Dependencies
+
+- **@babel/core, @babel/preset-env, @babel/runtime**: Babel compiler and presets
+- **@react-native-community/cli, cli-platform-android, cli-platform-ios**: React Native CLI tools
+- **@react-native/babel-preset, eslint-config, metro-config, typescript-config**: React Native presets and configs
+- **@types/jest, @types/react, @types/react-test-renderer**: TypeScript type definitions
+- **eslint**: Linting utility
+- **jest**: JavaScript testing framework
+- **prettier**: Code formatter
+- **react-test-renderer**: React test renderer
+- **typescript**: TypeScript language support
+
+## Data Structure
+
+Each fetal movement session is stored as an object in local storage. Example structure:
+
+```ts
+{
+  id: string,           // Unique identifier
+  date: string,         // Date of session (ISO format)
+  timeTaken: number,    // Time taken for 10 kicks (in minutes)
+}
 ```
 
-## Step 2: Build and run your app
+All records are saved as an array of these objects. Data is serialized to JSON and stored using AsyncStorage.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## Assumptions
 
-### Android
+- The article/bookmark section on the Home Screen is static and not interactive.
+- All local data is stored using AsyncStorage and persists after app restarts.
+- Sessions are sorted by date/time (most recent first).
+- The information modal content matches the Figma file exactly.
+- No backend or remote data is used; everything works offline.
 
-```sh
-# Using npm
-npm run android
+## Submission
 
-# OR using Yarn
-yarn android
-```
+Please provide:
 
-### iOS
+1. GitHub repository link
+2. This README file with run instructions
+3. Screen recording of the app
+4. APK file for Android
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+---
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## Note on AI Tools
 
-```sh
-bundle install
-```
+AI tools were used for structuring, debugging, and documentation, but all code is original, understandable, and maintainable as per assignment guidelines.
 
-Then, and every time you update your native dependencies, run:
+## Contributing
 
-```sh
-bundle exec pod install
-```
+Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## License
 
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This project is licensed under the MIT License.
